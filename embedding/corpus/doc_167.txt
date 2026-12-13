@@ -1,0 +1,1 @@
+Belediyedeki parsel ve yapı kullanımı kayıtları taşınmaza ilişkin ayrı bilgiler verir. Tapuda taşınmazın sahibi, adres kaydında ise konutun adresi yer alır. Aynı sokak adresi birden fazla hizmette geçebilir.

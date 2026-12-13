@@ -1,0 +1,1 @@
+Büyüklük depremin kaynağına ilişkin bir ölçüdür. Şiddet ise sarsıntının belirli bir yerde gözlenen etkisini anlatır. Aynı deprem her yerde aynı şiddette hissedilmez. Bir kentteki hasarı anlamak için büyüklüğün yanı sıra başka verilere de bakılır.

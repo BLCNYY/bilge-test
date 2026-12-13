@@ -1,0 +1,1 @@
+Bir konut kredisi teklifini karşılaştırırken taksit tutarı, vade, anapara ve faizle birlikte toplam geri ödeme incelenir. Aylık yükü daha düşük gösteren uzun vade, başka koşullar aynı kaldığında, toplam maliyeti artırabilir. Teklif banka ile borçlu arasındaki bir finansmandır.

@@ -1,0 +1,1 @@
+YDS, yabancı dil seviyesini belgelemek için girilen sınavlardan biridir. Aday, sınavın hangi dillerde yapıldığına ve sonucun başvurusunda kabul edilip edilmediğine bakabilir. Üniversiteye ilk yerleştirmede yabancı dil puanı için YDT oturumu vardır.

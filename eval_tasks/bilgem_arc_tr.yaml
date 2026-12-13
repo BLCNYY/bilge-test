@@ -1,0 +1,24 @@
+task: bilgem_arc_tr
+dataset_path: &repo BILGEM-AI/ARC-Challenge-TR
+custom_dataset: !function bilgem_utils.load_pinned_json
+dataset_kwargs:
+  repo_id: *repo
+  revision: caec016d14e7f826a07803306a09f1ea58ceb43e
+  data_files:
+    test: ARC-Challenge-TR.json
+test_split: test
+num_fewshot: 0
+output_type: multiple_choice
+process_docs: !function bilgem_utils.arc_documents
+doc_to_text: "Soru: {{question}}\nCevap:"
+doc_to_choice: "{{choices.text}}"
+doc_to_target: "{{choices.label.index(answerKey)}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

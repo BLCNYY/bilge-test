@@ -1,0 +1,1 @@
+Raylı sistemlerde aktarma, bir yolcunun bir hat veya taşıttan diğerine geçmesidir. Şehir içi bir ulaşım planı, bilet, yön ve aktarma yürüyüşünü ayrı ayrı gösterebilir.

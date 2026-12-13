@@ -1,0 +1,45 @@
+task: bilgem_gsm8k_tr
+dataset_path: &repo BILGEM-AI/tr-gsm8k-translated
+custom_dataset: !function bilgem_utils.load_pinned_json
+dataset_kwargs:
+  repo_id: *repo
+  revision: 5d316a31833d36bbece7f4c44088230883835838
+  data_files:
+    test: test_translated.json
+    train: train_translated.json
+  field: data
+test_split: test
+fewshot_split: train
+num_fewshot: 5
+fewshot_config:
+  sampler: first_n
+description: "Son satıra #### ve sayısal sonucu yaz.\n\n"
+output_type: generate_until
+doc_to_text: !function bilgem_utils.gsm8k_question
+doc_to_target: !function bilgem_utils.gsm8k_solution
+target_delimiter: " "
+generation_kwargs:
+  until: ["\nSoru:", "</s>", "<|im_end|>", "<end_of_turn>"]
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 384
+filter_list:
+  - name: strict-match
+    filter:
+      - function: regex
+        regex_pattern: '####[ \t]*([+−-]?[0-9]+(?:[.,][0-9]+)*)'
+        group_select: -1
+      - function: take_first
+  - name: flexible-extract
+    filter:
+      - function: regex
+        regex_pattern: '[+−-]?[0-9]+(?:[.,][0-9]+)*'
+        group_select: -1
+      - function: take_first
+process_results: !function bilgem_utils.gsm8k_exact_match
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 2.0  # 5-shot (train bölümünden ilk 5 örnek); 0-shot temel modellerde biçim hatası veriyordu

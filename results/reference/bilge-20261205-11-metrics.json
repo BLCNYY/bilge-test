@@ -1,0 +1,299 @@
+{
+  "dates": [
+    "2026-12-05",
+    "2026-12-11"
+  ],
+  "malhajar_v0.2": {
+    "n_per_task": 150,
+    "correct_counts": {
+      "Bilge-9B-base": {
+        "arc_tr_acc_norm,none": 63,
+        "arc_tr_acc,none": 62,
+        "hellaswag_tr_acc_norm,none": 92,
+        "hellaswag_tr_acc,none": 67,
+        "gsm8k_tr_exact_match,flexible-extract": 98,
+        "gsm8k_tr_exact_match,strict-match": 94
+      },
+      "gemma-2-9b": {
+        "arc_tr_acc_norm,none": 64,
+        "arc_tr_acc,none": 60,
+        "hellaswag_tr_acc_norm,none": 90,
+        "hellaswag_tr_acc,none": 62,
+        "gsm8k_tr_exact_match,flexible-extract": 82,
+        "gsm8k_tr_exact_match,strict-match": 81
+      },
+      "Qwen3-8B-Base": {
+        "arc_tr_acc_norm,none": 65,
+        "arc_tr_acc,none": 61,
+        "hellaswag_tr_acc_norm,none": 71,
+        "hellaswag_tr_acc,none": 59,
+        "gsm8k_tr_exact_match,flexible-extract": 111,
+        "gsm8k_tr_exact_match,strict-match": 110
+      },
+      "Qwen3.5-9B-Base": {
+        "arc_tr_acc_norm,none": 68,
+        "arc_tr_acc,none": 64,
+        "hellaswag_tr_acc_norm,none": 90,
+        "hellaswag_tr_acc,none": 62,
+        "gsm8k_tr_exact_match,flexible-extract": 110,
+        "gsm8k_tr_exact_match,strict-match": 110
+      }
+    }
+  },
+  "retrieval": {
+    "documents": 178,
+    "revised_before_bilge_release_after_rival_observation": [
+      "q03",
+      "q04",
+      "q24",
+      "q33",
+      "q37",
+      "q45"
+    ],
+    "models": {
+      "Bilge-embedding-1B": {
+        "dim": 2048,
+        "docs_per_s": 81.9,
+        "query_ms": 10.2,
+        "50": {
+          "recall@5": 0.97,
+          "mrr": 0.9740000000000001,
+          "hit@1": 0.96,
+          "ndcg@10": 0.9471980715303114,
+          "hit_count": 48,
+          "all_relevant_in_top5": 47
+        },
+        "44": {
+          "recall@5": 0.9659090909090909,
+          "mrr": 0.9704545454545456,
+          "hit@1": 0.9545454545454546,
+          "ndcg@10": 0.9430290990418502,
+          "hit_count": 42,
+          "all_relevant_in_top5": 41
+        }
+      },
+      "multilingual-e5-large": {
+        "dim": 1024,
+        "docs_per_s": 182.4,
+        "query_ms": 3.2,
+        "50": {
+          "recall@5": 0.9666666666666667,
+          "mrr": 0.9266666666666667,
+          "hit@1": 0.86,
+          "ndcg@10": 0.9260478915338852,
+          "hit_count": 43,
+          "all_relevant_in_top5": 47
+        },
+        "44": {
+          "recall@5": 0.9772727272727273,
+          "mrr": 0.9280303030303031,
+          "hit@1": 0.8636363636363636,
+          "ndcg@10": 0.9314720930246465,
+          "hit_count": 38,
+          "all_relevant_in_top5": 42
+        }
+      },
+      "jina-embeddings-v3": {
+        "dim": 1024,
+        "docs_per_s": 27.4,
+        "query_ms": 31.8,
+        "50": {
+          "recall@5": 0.9466666666666668,
+          "mrr": 0.91,
+          "hit@1": 0.82,
+          "ndcg@10": 0.9121978276558971,
+          "hit_count": 41,
+          "all_relevant_in_top5": 45
+        },
+        "44": {
+          "recall@5": 0.9545454545454546,
+          "mrr": 0.9318181818181818,
+          "hit@1": 0.8636363636363636,
+          "ndcg@10": 0.9296039106937699,
+          "hit_count": 38,
+          "all_relevant_in_top5": 40
+        }
+      },
+      "F2LLM-v2-4B": {
+        "dim": 2560,
+        "docs_per_s": 11.7,
+        "query_ms": 51.7,
+        "50": {
+          "recall@5": 0.97,
+          "mrr": 0.8923333333333332,
+          "hit@1": 0.82,
+          "ndcg@10": 0.9019722804323621,
+          "hit_count": 41,
+          "all_relevant_in_top5": 47
+        },
+        "44": {
+          "recall@5": 0.9659090909090909,
+          "mrr": 0.9117424242424241,
+          "hit@1": 0.8636363636363636,
+          "ndcg@10": 0.9109279877457297,
+          "hit_count": 38,
+          "all_relevant_in_top5": 41
+        }
+      }
+    }
+  },
+  "timing": {
+    "max_new_tokens": 400,
+    "models": {
+      "Bilge-9B-base": {
+        "group": "base_9b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.41563333333333335,
+          "mean_tps": 14.165333333333333,
+          "peak_gb": 9.86,
+          "truncated": 3
+        },
+        "by_set": {
+          "turkish_general": {
+            "n": 30,
+            "mean_ttft": 0.41563333333333335,
+            "mean_tps": 14.165333333333333,
+            "peak_gb": 9.86,
+            "truncated": 3
+          }
+        }
+      },
+      "gemma-2-9b": {
+        "group": "base_9b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.8130000000000001,
+          "mean_tps": 10.777666666666667,
+          "peak_gb": 10.43,
+          "truncated": 2
+        },
+        "by_set": {
+          "turkish_general": {
+            "n": 30,
+            "mean_ttft": 0.8130000000000001,
+            "mean_tps": 10.777666666666667,
+            "peak_gb": 10.43,
+            "truncated": 2
+          }
+        }
+      },
+      "Qwen3-8B-Base": {
+        "group": "base_9b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.6398666666666667,
+          "mean_tps": 13.191666666666666,
+          "peak_gb": 9.06,
+          "truncated": 1
+        },
+        "by_set": {
+          "turkish_general": {
+            "n": 30,
+            "mean_ttft": 0.6398666666666667,
+            "mean_tps": 13.191666666666666,
+            "peak_gb": 9.06,
+            "truncated": 1
+          }
+        }
+      },
+      "Qwen3.5-9B-Base": {
+        "group": "base_9b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.6018333333333333,
+          "mean_tps": 13.065333333333333,
+          "peak_gb": 10.12,
+          "truncated": 0
+        },
+        "by_set": {
+          "turkish_general": {
+            "n": 30,
+            "mean_ttft": 0.6018333333333333,
+            "mean_tps": 13.065333333333333,
+            "peak_gb": 10.12,
+            "truncated": 0
+          }
+        }
+      },
+      "Bilge-gemma3-27b-translate": {
+        "group": "translate_27b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.5212666666666667,
+          "mean_tps": 8.077,
+          "peak_gb": 15.4,
+          "truncated": 0
+        },
+        "by_set": {
+          "translation_en_tr": {
+            "n": 15,
+            "mean_ttft": 0.5348666666666667,
+            "mean_tps": 8.534666666666666,
+            "peak_gb": 15.39,
+            "truncated": 0
+          },
+          "translation_tr_en": {
+            "n": 15,
+            "mean_ttft": 0.5076666666666667,
+            "mean_tps": 7.6193333333333335,
+            "peak_gb": 15.4,
+            "truncated": 0
+          }
+        }
+      },
+      "translategemma-27b-it": {
+        "group": "translate_27b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.7937,
+          "mean_tps": 7.115,
+          "peak_gb": 15.48,
+          "truncated": 0
+        },
+        "by_set": {
+          "translation_en_tr": {
+            "n": 15,
+            "mean_ttft": 0.8288666666666666,
+            "mean_tps": 7.066666666666666,
+            "peak_gb": 15.47,
+            "truncated": 0
+          },
+          "translation_tr_en": {
+            "n": 15,
+            "mean_ttft": 0.7585333333333333,
+            "mean_tps": 7.163333333333333,
+            "peak_gb": 15.48,
+            "truncated": 0
+          }
+        }
+      },
+      "gemma-3-27b-it": {
+        "group": "translate_27b",
+        "all": {
+          "n": 30,
+          "mean_ttft": 0.7502333333333333,
+          "mean_tps": 7.078333333333333,
+          "peak_gb": 16.21,
+          "truncated": 0
+        },
+        "by_set": {
+          "translation_en_tr": {
+            "n": 15,
+            "mean_ttft": 0.9679333333333333,
+            "mean_tps": 7.026666666666666,
+            "peak_gb": 16.21,
+            "truncated": 0
+          },
+          "translation_tr_en": {
+            "n": 15,
+            "mean_ttft": 0.5325333333333333,
+            "mean_tps": 7.13,
+            "peak_gb": 16.19,
+            "truncated": 0
+          }
+        }
+      }
+    }
+  }
+}

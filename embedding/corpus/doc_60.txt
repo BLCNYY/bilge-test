@@ -1,0 +1,1 @@
+Kredi kartı ekstresinde dönem borcu, asgari ödeme ve son ödeme tarihi ayrı kalemlerdir. Kalan tutara yansıyabilecek maliyet, ilgili kart sözleşmesi ve ekstre üzerinden incelenir.

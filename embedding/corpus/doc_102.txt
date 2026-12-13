@@ -1,0 +1,1 @@
+Belgeye dayalı soru-cevap akışında önce bir arama bileşeni yakın parçaları getirir, ardından yanıtı yazan model o metinleri girdi olarak kullanır. Bir belgede sayfa veya kaynak numarası tutmak, yanıtın dayanağına geri dönmeyi sağlar. İki aşama ayrı ayrı ölçülebilir.

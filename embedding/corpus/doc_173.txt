@@ -1,0 +1,1 @@
+Uyku süresi, bir gecede uyuyarak geçirilen toplam zamanı ifade eder. Uyku kalitesi ise uykunun ne kadar kesintisiz ve dinlendirici olduğunu anlatır. Tekrar tekrar uyanmak veya yeterli sürenin ardından bitkin hissetmek, bu iki ölçütün ayrı tutulmasına örnektir.

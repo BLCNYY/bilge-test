@@ -1,0 +1,1 @@
+Vapur bir yakadaki iskeleden kalkıp karşı yakadaki iskeleye suyun yüzeyinden gider. Bilet veya sefer tarifesinde her iki iskelenin adı yer alır. Aynı iki bölge arasında raylı tünel varsa o bağlantının seferi ayrı işler.

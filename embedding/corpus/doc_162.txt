@@ -1,0 +1,1 @@
+Yer gözlem uyduları yeryüzünün seçilen bölgelerini görüntüler. Bu görüntülerle tarım alanları, su kütleleri ve kentleşme uzaktan incelenebilir. Haberleşme uyduları ise veri bağlantısı kurar.

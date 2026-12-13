@@ -1,0 +1,287 @@
+{
+  "models": [
+    "Bilge-9B-base",
+    "gemma-2-9b",
+    "Qwen3-8B-Base"
+  ],
+  "tasks": {
+    "bilgem_arc_tr": {
+      "n": 256,
+      "ranges": [
+        [
+          0,
+          256
+        ]
+      ],
+      "unique_prompts": 256,
+      "input_sha256": "2c12f3020f3c7f37d3e8249e79b7391cfb0a7ff23b00adb3f9827dbaf76682e0",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          106,
+          113,
+          107
+        ],
+        "acc,none": [
+          104,
+          101,
+          103
+        ]
+      },
+      "percent": [
+        41.40625,
+        44.140625,
+        41.796875
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": -2.734375,
+          "ci95_pp": [
+            -8.59375,
+            3.125
+          ],
+          "only_first": 27,
+          "only_second": 34
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": -0.390625,
+          "ci95_pp": [
+            -6.25,
+            5.46875
+          ],
+          "only_first": 29,
+          "only_second": 30
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": 2.34375,
+          "ci95_pp": [
+            -3.125,
+            7.8125
+          ],
+          "only_first": 30,
+          "only_second": 24
+        }
+      }
+    },
+    "bilgem_hellaswag_tr": {
+      "n": 384,
+      "ranges": [
+        [
+          0,
+          128
+        ],
+        [
+          512,
+          768
+        ]
+      ],
+      "unique_prompts": 384,
+      "input_sha256": "83b0d22e4e7b32527bf80edfa192559e598e4acf915537439fde4fc77fe37bea",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          274,
+          274,
+          238
+        ],
+        "acc,none": [
+          219,
+          213,
+          178
+        ]
+      },
+      "percent": [
+        71.35416666666666,
+        71.35416666666666,
+        61.979166666666664
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -3.90625,
+            3.90625
+          ],
+          "only_first": 28,
+          "only_second": 28
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": 9.374999999999993,
+          "ci95_pp": [
+            4.427083333333336,
+            14.062500000000007
+          ],
+          "only_first": 64,
+          "only_second": 28
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": 9.374999999999993,
+          "ci95_pp": [
+            4.427083333333336,
+            14.062500000000007
+          ],
+          "only_first": 65,
+          "only_second": 29
+        }
+      }
+    },
+    "bilgem_piqa_tr": {
+      "n": 256,
+      "ranges": [
+        [
+          0,
+          256
+        ]
+      ],
+      "unique_prompts": 256,
+      "input_sha256": "e03130c8911d6df82eb04aa3bcbd3288b46bdf4f5a23ce5bb56d87d1f6b72656",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          204,
+          188,
+          162
+        ],
+        "acc,none": [
+          180,
+          182,
+          159
+        ]
+      },
+      "percent": [
+        79.6875,
+        73.4375,
+        63.28125
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 6.25,
+          "ci95_pp": [
+            1.5625,
+            11.328125
+          ],
+          "only_first": 29,
+          "only_second": 13
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": 16.40625,
+          "ci95_pp": [
+            10.546875,
+            22.265625
+          ],
+          "only_first": 55,
+          "only_second": 13
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": 10.15625,
+          "ci95_pp": [
+            4.296875,
+            16.015625
+          ],
+          "only_first": 45,
+          "only_second": 19
+        }
+      }
+    },
+    "bilgem_gsm8k_tr": {
+      "n": 64,
+      "ranges": [
+        [
+          0,
+          64
+        ]
+      ],
+      "unique_prompts": 64,
+      "input_sha256": "f9298060602ba939273f410c6c34de0b97c3a745c9cd3f36f10daed5f1a648a9",
+      "metric": "exact_match,flexible-extract",
+      "correct": {
+        "exact_match,flexible-extract": [
+          40,
+          36,
+          47
+        ],
+        "exact_match,strict-match": [
+          40,
+          36,
+          47
+        ]
+      },
+      "percent": [
+        62.5,
+        56.25,
+        73.4375
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 6.25,
+          "ci95_pp": [
+            -6.25,
+            18.75
+          ],
+          "only_first": 10,
+          "only_second": 6
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": -10.9375,
+          "ci95_pp": [
+            -23.4375,
+            1.5625
+          ],
+          "only_first": 5,
+          "only_second": 12
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": -17.1875,
+          "ci95_pp": [
+            -31.25,
+            -3.125
+          ],
+          "only_first": 5,
+          "only_second": 16
+        }
+      },
+      "marker_found": [
+        63,
+        63,
+        64
+      ],
+      "number_found": [
+        64,
+        64,
+        64
+      ]
+    }
+  },
+  "bootstrap": {
+    "seed": 20261212,
+    "draws": 20000
+  },
+  "macro_percent": [
+    63.736979166666664,
+    61.295572916666664,
+    60.123697916666664
+  ],
+  "macro_pairs": {
+    "Bilge-9B-base - gemma-2-9b": {
+      "delta_pp": 2.44140625,
+      "ci95_pp": [
+        -1.26953125,
+        6.15234375
+      ]
+    },
+    "Bilge-9B-base - Qwen3-8B-Base": {
+      "delta_pp": 3.61328125,
+      "ci95_pp": [
+        -0.3580729166666643,
+        7.519531249999993
+      ]
+    },
+    "gemma-2-9b - Qwen3-8B-Base": {
+      "delta_pp": 1.171875,
+      "ci95_pp": [
+        -2.8971354166666643,
+        5.305989583333336
+      ]
+    }
+  }
+}

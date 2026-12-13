@@ -1,0 +1,1 @@
+Embedding modelleri, metinleri anlamlarını temsil eden sayısal vektörlere dönüştürür. Anlamca birbirine yakın cümlelerin vektörleri de birbirine yakın olur; bu sayede anlamsal arama ve belge eşleştirme yapılabilir. Erişim destekli üretim (RAG) sistemlerinde kullanıcı sorusuna en uygun belgeler bu vektörler sayesinde bulunur.

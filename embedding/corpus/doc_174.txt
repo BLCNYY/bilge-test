@@ -1,0 +1,1 @@
+Uyku günlüğünde yatağa girme, uykuya dalma ve kalkma saatleri ayrı yazılır. Düzenli saatler, günler arasındaki zaman değişimini izlemeye yardımcı olur. Günlükte ayrıca gündüz uyuklama ve gece uyanma gibi kayıtlar için yer ayrılabilir.

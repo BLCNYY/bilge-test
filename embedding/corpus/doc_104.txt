@@ -1,0 +1,1 @@
+İki aşamalı belge aramasında önce düşük maliyetli bir yöntemle geniş bir aday listesi çıkarılır. Ardından başka bir model, soruyla her adayın metnini birlikte değerlendirerek listedeki belgeleri yeniden sıralar. Bu aşamanın kapsamı ilk listede yer alan belgelerdir.

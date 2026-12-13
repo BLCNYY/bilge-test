@@ -1,0 +1,23 @@
+task: bilgem_hellaswag_tr
+dataset_path: &repo BILGEM-AI/Hellaswag-TR
+custom_dataset: !function bilgem_utils.load_pinned_json
+dataset_kwargs:
+  repo_id: *repo
+  revision: fded69e820b56bad5765d3dbc42cada5226a2a8a
+  data_files:
+    validation: HellaSwag-TR.json
+validation_split: validation
+num_fewshot: 0
+output_type: multiple_choice
+doc_to_text: question
+doc_to_choice: "{{choices | map(attribute='text') | list}}"
+doc_to_target: "{{(choices | map(attribute='label') | list).index(answer)}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

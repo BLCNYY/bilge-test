@@ -1,0 +1,1 @@
+Şebeke ölçeğinde batarya, başka bir kaynaktan sağlanan elektriği belirli bir süre saklayıp daha sonra kullanıma verir. Güneş üretiminin düşük olduğu saatlerde depodaki enerji kullanılabilir. Bir tesisin üretim kapasitesi ile depolanan enerji miktarı ayrı hesaplanır.

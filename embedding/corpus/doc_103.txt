@@ -1,0 +1,1 @@
+Dil modellerinde kelime parçalayıcı bir yüzey biçimini bir veya birden fazla parçaya böler. Türkçe ekler nedeniyle aynı kökün farklı çekimleri farklı parça dizilerine dönüşebilir. Parça sayısı uzunluk sınırını etkiler.

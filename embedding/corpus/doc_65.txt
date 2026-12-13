@@ -1,0 +1,1 @@
+Deprem tehlike haritası belli bir konumda beklenebilecek yer hareketi hakkında bilgi verir. Bir binanın hasar görme olasılığını değerlendirmek için yapının özellikleri, zemini ve maruziyeti gibi veriler de gerekir.

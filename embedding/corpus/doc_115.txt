@@ -1,0 +1,1 @@
+Öğrenci belgesi üniversiteye kayıtlı olduğunu gösterir. Transkriptte ise dönem dönem alınan dersler ve notlar yer alır. Bir kurum kayıt kanıtı istiyorsa öğrenci belgesi, not dökümü istiyorsa transkript gerekir.

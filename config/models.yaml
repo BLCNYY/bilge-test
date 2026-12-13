@@ -1,0 +1,223 @@
+# Bilge test ortamı – model kataloğu
+#
+# Alanlar:
+#   name         : Raporlarda görünen kısa ad (benzersiz olmalı)
+#   group        : Hangi karşılaştırma grubunda (aşağıdaki `groups` bölümü)
+#   kind         : base | instruct | translate | embedding
+#   source_repo  : Hugging Face'teki orijinal/kaynak repo
+#   path         : Çalıştırılacak model. HF repo id'si (MLX hazırsa) veya yerel klasör (dönüştürülmüşse)
+#   convert      : true ise source_repo indirilip `mlx_lm.convert` ile `path`'e dönüştürülür
+#   backend      : mlx | ollama | sentence-transformers
+#   quant        : 8bit | 4bit | 3bit | bf16 (bilgi amaçlı + convert için)
+#   prompt_style : completion (base modeller, few-shot) | chat | translategemma
+#   is_bilge     : true ise release_day.sh tarafından doldurulur
+#
+# Bilge girdileri "TBD" olarak bekliyor. Yayın günü:
+#   ./scripts/release_day.sh --1b <repo> --9b <repo> --it <repo> --translate <repo> --embed <repo>
+
+defaults:
+  max_tokens: 400
+  temperature: 0.0
+  seed: 42
+  models_dir: models          # dönüştürülen MLX modelleri buraya yazılır
+  few_shot_file: prompts/few_shot_tr.txt
+
+groups:
+  base_1b:
+    title: "Bilge-1B-base vs küçük base modeller"
+    prompt_sets: [turkish_general]
+  base_9b:
+    title: "Bilge-9B-base vs 8-9B base modeller"
+    prompt_sets: [turkish_general]
+  it_27b:
+    max_tokens: 1024
+    title: "Bilge-gemma3-27B-it vs 27B instruct modeller"
+    prompt_sets: [turkish_general]
+  translate_27b:
+    title: "Bilge-gemma3-27B-translate vs çeviri modelleri"
+    prompt_sets: [translation_en_tr, translation_tr_en]
+  embedding:
+    title: "Bilge-embedding-1B vs çok dilli embedding modelleri"
+
+models:
+  # ───────────── 1B base ─────────────
+  - name: Bilge-1B-base
+    group: base_1b
+    kind: base
+    is_bilge: true
+    source_repo: TBD
+    path: TBD
+    convert: true
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: Qwen3.5-2B-Base
+    group: base_1b
+    kind: base
+    source_repo: Qwen/Qwen3.5-2B-Base          # MLX 8-bit sürümü yok → yerelde dönüştürülür
+    path: models/Qwen3.5-2B-Base-8bit
+    convert: true
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: gemma-3-1b-pt
+    group: base_1b
+    kind: base
+    source_repo: google/gemma-3-1b-pt
+    path: mlx-community/gemma-3-1b-pt-8bit
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: Llama-3.2-3B
+    group: base_1b
+    kind: base
+    source_repo: meta-llama/Llama-3.2-3B
+    path: mlx-community/Llama-3.2-3B-8bit
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  # ───────────── 9B base ─────────────
+  - name: Bilge-9B-base
+    group: base_9b
+    kind: base
+    is_bilge: true
+    source_repo: BILGEM-AI/Bilge-9B-base
+    path: models/Bilge-9B-base-8bit
+    convert: true
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: Qwen3.5-9B-Base
+    group: base_9b
+    kind: base
+    source_repo: Qwen/Qwen3.5-9B-Base          # MLX 8-bit sürümü yok → yerelde dönüştürülür
+    path: models/Qwen3.5-9B-Base-8bit
+    convert: true
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: Qwen3-8B-Base
+    group: base_9b
+    kind: base
+    source_repo: Qwen/Qwen3-8B-Base            # mlx-community'de sadece bf16 var → yerelde 8-bit
+    path: models/Qwen3-8B-Base-8bit
+    convert: true
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  - name: gemma-2-9b
+    group: base_9b
+    kind: base
+    source_repo: google/gemma-2-9b
+    path: mlx-community/gemma-2-9b-8bit
+    backend: mlx
+    quant: 8bit
+    prompt_style: completion
+
+  # ───────────── 27B instruct ─────────────
+  - name: Bilge-gemma3-27B-it
+    group: it_27b
+    kind: instruct
+    is_bilge: true
+    source_repo: TBD
+    path: TBD
+    convert: true
+    backend: mlx
+    quant: 4bit
+    prompt_style: chat
+
+  - name: gemma-3-27b-it
+    group: it_27b
+    kind: instruct
+    source_repo: google/gemma-3-27b-it
+    path: mlx-community/gemma-3-27b-it-4bit     # Bilge ile aynı (standart affine) 4-bit; adil karşılaştırma
+    backend: mlx
+    quant: 4bit
+    prompt_style: chat
+
+  - name: Qwen3.5-27B
+    group: it_27b
+    kind: instruct
+    source_repo: Qwen/Qwen3.5-27B
+    path: mlx-community/Qwen3.5-27B-4bit
+    backend: mlx
+    quant: 4bit
+    prompt_style: chat
+    chat_template_kwargs: {enable_thinking: false}   # düşünme modunu kapat, doğrudan cevap
+
+  # ───────────── 27B çeviri ─────────────
+  - name: Bilge-gemma3-27B-translate
+    group: translate_27b
+    kind: translate
+    is_bilge: true
+    source_repo: BILGEM-AI/Bilge-gemma3-27b-translate
+    path: models/Bilge-gemma3-27b-translate-4bit
+    convert: true
+    backend: mlx
+    quant: 4bit
+    prompt_style: bilge_translate   # model kartındaki resmî istem
+
+  - name: translategemma-27b-it
+    group: translate_27b
+    kind: translate
+    source_repo: google/translategemma-27b-it
+    path: mlx-community/translategemma-27b-it-4bit
+    backend: mlx
+    quant: 4bit
+    prompt_style: translategemma
+
+  - name: gemma-3-27b-it
+    group: translate_27b
+    kind: instruct
+    source_repo: google/gemma-3-27b-it
+    path: mlx-community/gemma-3-27b-it-4bit
+    backend: mlx
+    quant: 4bit
+    prompt_style: chat
+
+  # ───────────── Embedding ─────────────
+  - name: Bilge-embedding-1B
+    group: embedding
+    kind: embedding
+    is_bilge: true
+    source_repo: BILGEM-AI/Bilge-embedding-1B
+    path: BILGEM-AI/Bilge-embedding-1B
+    backend: sentence-transformers
+    trust_remote_code: true
+    query_kwargs: {prompt_name: "query"}
+    doc_kwargs: {prompt_name: "document"}
+
+  - name: jina-embeddings-v3
+    group: embedding
+    kind: embedding
+    source_repo: jinaai/jina-embeddings-v3
+    path: jinaai/jina-embeddings-v3
+    backend: sentence-transformers
+    trust_remote_code: true
+    query_kwargs: {task: retrieval.query, prompt_name: retrieval.query}
+    doc_kwargs: {task: retrieval.passage, prompt_name: retrieval.passage}
+
+  - name: multilingual-e5-large
+    group: embedding
+    kind: embedding
+    source_repo: intfloat/multilingual-e5-large
+    path: intfloat/multilingual-e5-large
+    backend: sentence-transformers
+    query_kwargs: {prompt: "query: "}
+    doc_kwargs: {prompt: "passage: "}
+
+  - name: F2LLM-v2-4B
+    group: embedding
+    kind: embedding
+    source_repo: codefuse-ai/F2LLM-v2-4B
+    path: codefuse-ai/F2LLM-v2-4B
+    backend: sentence-transformers
+    query_kwargs: {prompt_name: query}
+    doc_kwargs: {prompt_name: document}

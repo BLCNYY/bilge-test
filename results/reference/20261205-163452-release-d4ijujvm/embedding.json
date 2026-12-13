@@ -1,0 +1,50 @@
+[
+ {
+  "model": "jina-embeddings-v3",
+  "is_bilge": false,
+  "path": "jinaai/jina-embeddings-v3",
+  "dim": 1024,
+  "recall@5": 0.9467,
+  "mrr": 0.91,
+  "hit@1": 0.82,
+  "ndcg@10": 0.9122,
+  "docs_per_s": 27.4,
+  "corpus_encode_s": 6.5,
+  "query_ms": 31.8,
+  "load_s": 5.1,
+  "device": "mps",
+  "error": null
+ },
+ {
+  "model": "multilingual-e5-large",
+  "is_bilge": false,
+  "path": "intfloat/multilingual-e5-large",
+  "dim": 1024,
+  "recall@5": 0.9667,
+  "mrr": 0.9267,
+  "hit@1": 0.86,
+  "ndcg@10": 0.926,
+  "docs_per_s": 182.4,
+  "corpus_encode_s": 0.98,
+  "query_ms": 3.2,
+  "load_s": 1.5,
+  "device": "mps",
+  "error": null
+ },
+ {
+  "model": "F2LLM-v2-4B",
+  "is_bilge": false,
+  "path": "codefuse-ai/F2LLM-v2-4B",
+  "dim": 2560,
+  "recall@5": 0.97,
+  "mrr": 0.8923,
+  "hit@1": 0.82,
+  "ndcg@10": 0.902,
+  "docs_per_s": 11.7,
+  "corpus_encode_s": 15.23,
+  "query_ms": 51.7,
+  "load_s": 5.3,
+  "device": "mps",
+  "error": null
+ }
+]

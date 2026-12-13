@@ -1,0 +1,1 @@
+Fotovoltaik sistemde güneş ışığı elektrik akımına çevrilir. Panelde oluşan doğru akım, uygun bir dönüştürücü yardımıyla şebekede kullanılan alternatif akıma dönüştürülebilir. Üretim miktarı ışınım ve gölgelenmeden etkilenir. Çatı sistemleri de geniş arazi santralleri de bu prensiple çalışabilir.

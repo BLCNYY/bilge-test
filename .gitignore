@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+models/
+results/runs/
+results/latest
+/results/*.log
+/results/*.json
+/CODEX_HANDOFF.md
+private/
+puanlama-*.html
+birlesik*.csv
+puanlar-*.csv
+bilge-model-anahtari.csv
+__pycache__/
+config/models.yaml.bak.*

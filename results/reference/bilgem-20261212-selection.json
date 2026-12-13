@@ -1,0 +1,26 @@
+{
+  "bilgem_arc_tr": [
+    [
+      0,
+      1172
+    ]
+  ],
+  "bilgem_hellaswag_tr": [
+    [
+      0,
+      1554
+    ]
+  ],
+  "bilgem_piqa_tr": [
+    [
+      0,
+      1838
+    ]
+  ],
+  "bilgem_gsm8k_tr": [
+    [
+      0,
+      1319
+    ]
+  ]
+}

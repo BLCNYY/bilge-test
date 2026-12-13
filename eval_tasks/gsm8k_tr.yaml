@@ -1,0 +1,37 @@
+# GSM8K Türkçe çevirisi (Türkçe Open LLM Leaderboard v0.2 seti), 5-shot, "#### <sayı>" formatı
+task: gsm8k_tr
+dataset_path: malhajar/gsm8k_tr-v0.2
+dataset_name: null
+output_type: generate_until
+test_split: test
+fewshot_split: test
+num_fewshot: 5
+doc_to_text: "Soru: {{question}}\nCevap:"
+doc_to_target: "{{answer}}"
+target_delimiter: " "
+generation_kwargs:
+  until: ["Soru:", "</s>", "<|im_end|>", "<end_of_turn>", "\n\n\n"]
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 384
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: false
+    regexes_to_ignore: [",", "\\$", "(?s).*#### ", "\\.$", " TL", " dolar"]
+filter_list:
+  - name: strict-match
+    filter:
+      - function: regex
+        regex_pattern: "#### (\\-?[0-9\\.\\,]+)"
+      - function: take_first
+  - name: flexible-extract
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "(-?[$0-9.,]{2,})|(-?[0-9]+)"
+      - function: take_first
+metadata:
+  version: 1.0

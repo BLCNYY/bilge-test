@@ -1,0 +1,1 @@
+e-Devlet Kapısı, vatandaşların kamu hizmetlerine tek bir noktadan çevrim içi erişmesini sağlayan platformdur. Adli sicil kaydı, SGK hizmet dökümü, tapu bilgileri ve öğrenci belgesi gibi pek çok belge buradan alınabilir. Sisteme e-Devlet şifresi, elektronik imza veya mobil imza ile giriş yapılabilir.

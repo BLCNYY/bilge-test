@@ -1,0 +1,1 @@
+Türksat 6A, televizyon yayını ve haberleşme için geliştirilen bir uydudur. Uydunun yerden kontrolü, kapsama alanı ve haberleşme donanımı projenin parçalarıdır. Astronotların uzay istasyonunda yaptığı deneyler, insanlı görevlerin kapsamındadır.

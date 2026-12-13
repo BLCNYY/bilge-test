@@ -1,0 +1,1 @@
+Bir faiz oranının yüzde 20’den yüzde 21’e çıkması, bir yüzde puan veya yüz baz puan artış demektir. Artışın ilk orana göre yüzde kaç olduğunu bulmak için farkı ilk orana bölmek gerekir.

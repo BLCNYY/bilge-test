@@ -1,0 +1,1 @@
+Sözcük temelli arama, metinlerde geçen terimlere ve bu terimlerin sıklığına göre bir sıralama verir. Ürün kodu veya az görülen bir soyadı gibi tam ifadeler için yararlı olabilir. Eş anlamlı iki ifadenin ortak terimi olmadığında aynı belgeyi bulması zorlaşabilir.

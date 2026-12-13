@@ -1,0 +1,1 @@
+Enflasyon, bir mal ve hizmet sepetinin fiyatlarının zaman içinde ne kadar değiştiğini gösterir. Yıllık artış yavaşladığında sepet önceki yıla göre hâlâ daha pahalı olabilir. Fiyat düzeyi ile fiyatların artış hızı ayrı ölçülerdir.

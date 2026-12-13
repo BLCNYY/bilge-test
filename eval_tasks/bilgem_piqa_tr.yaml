@@ -1,0 +1,23 @@
+task: bilgem_piqa_tr
+dataset_path: &repo BILGEM-AI/PIQA-TR
+custom_dataset: !function bilgem_utils.load_pinned_json
+dataset_kwargs:
+  repo_id: *repo
+  revision: 25db9688ee48e572de2331aab42912351fb0eb40
+  data_files:
+    validation: data/validation.jsonl
+validation_split: validation
+num_fewshot: 0
+output_type: multiple_choice
+doc_to_text: "Soru: {{goal_tr}}\nCevap:"
+doc_to_choice: "{{[sol1_tr, sol2_tr]}}"
+doc_to_target: label
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

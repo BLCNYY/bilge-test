@@ -1,0 +1,283 @@
+{
+  "models": [
+    "Bilge-9B-base",
+    "gemma-2-9b",
+    "Qwen3-8B-Base"
+  ],
+  "tasks": {
+    "bilgem_arc_tr": {
+      "n": 1172,
+      "ranges": [
+        [
+          0,
+          1172
+        ]
+      ],
+      "unique_prompts": 1171,
+      "input_sha256": "813cc6e27fecdf35590dfd1f349293b642fdab01ef40766b05165826141610d4",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          532,
+          516,
+          521
+        ],
+        "acc,none": [
+          513,
+          470,
+          498
+        ]
+      },
+      "percent": [
+        45.39249146757679,
+        44.027303754266214,
+        44.45392491467577
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 1.3651877133105756,
+          "ci95_pp": [
+            -1.366353543979507,
+            4.18088737201365
+          ],
+          "only_first": 145,
+          "only_second": 129
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": 0.9385665529010225,
+          "ci95_pp": [
+            -1.7918088737201359,
+            3.668941979522181
+          ],
+          "only_first": 138,
+          "only_second": 127
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": -0.4266211604095531,
+          "ci95_pp": [
+            -3.15161839863714,
+            2.21653878942881
+          ],
+          "only_first": 124,
+          "only_second": 129
+        }
+      }
+    },
+    "bilgem_hellaswag_tr": {
+      "n": 1554,
+      "ranges": [
+        [
+          0,
+          1554
+        ]
+      ],
+      "unique_prompts": 1545,
+      "input_sha256": "9cfde7736d1ea24c22b9a63cdefe2400a3047a30e71d1ac95076295287ae8bbd",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          1037,
+          1035,
+          927
+        ],
+        "acc,none": [
+          921,
+          931,
+          799
+        ]
+      },
+      "percent": [
+        66.73101673101674,
+        66.6023166023166,
+        59.65250965250966
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 0.1287001287001317,
+          "ci95_pp": [
+            -1.8649517684887513,
+            2.122186495176848
+          ],
+          "only_first": 126,
+          "only_second": 124
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": 7.07850707850708,
+          "ci95_pp": [
+            4.697554697554693,
+            9.453376205787784
+          ],
+          "only_first": 237,
+          "only_second": 127
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": 6.949806949806948,
+          "ci95_pp": [
+            4.69453376205788,
+            9.190379115383651
+          ],
+          "only_first": 220,
+          "only_second": 112
+        }
+      }
+    },
+    "bilgem_piqa_tr": {
+      "n": 1838,
+      "ranges": [
+        [
+          0,
+          1838
+        ]
+      ],
+      "unique_prompts": 1809,
+      "input_sha256": "826f44486fa7ea41891eaa1204f73b891316af77e93c874f1fc7697eab8e3337",
+      "metric": "acc_norm,none",
+      "correct": {
+        "acc_norm,none": [
+          1336,
+          1274,
+          1180
+        ],
+        "acc,none": [
+          1315,
+          1275,
+          1183
+        ]
+      },
+      "percent": [
+        72.68770402611534,
+        69.31447225244831,
+        64.20021762785638
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": 3.3732317736670296,
+          "ci95_pp": [
+            1.5675463956663283,
+            5.231607629427785
+          ],
+          "only_first": 186,
+          "only_second": 124
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": 8.487486398258966,
+          "ci95_pp": [
+            6.51697699890471,
+            10.509209100758397
+          ],
+          "only_first": 264,
+          "only_second": 108
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": 5.114254624591936,
+          "ci95_pp": [
+            3.174603174603177,
+            7.111597374179425
+          ],
+          "only_first": 221,
+          "only_second": 127
+        }
+      }
+    },
+    "bilgem_gsm8k_tr": {
+      "n": 1319,
+      "ranges": [
+        [
+          0,
+          1319
+        ]
+      ],
+      "unique_prompts": 1319,
+      "input_sha256": "7163883cdeed3de635131e9bc5344ce8cb30ba2d15bf29b2b164fe4df68deb40",
+      "metric": "exact_match,flexible-extract",
+      "correct": {
+        "exact_match,flexible-extract": [
+          685,
+          742,
+          985
+        ],
+        "exact_match,strict-match": [
+          684,
+          740,
+          985
+        ]
+      },
+      "percent": [
+        51.93328278999242,
+        56.25473843821076,
+        74.67778620166793
+      ],
+      "pairs": {
+        "Bilge-9B-base - gemma-2-9b": {
+          "delta_pp": -4.32145564821834,
+          "ci95_pp": [
+            -7.278241091736163,
+            -1.2888551933282741
+          ],
+          "only_first": 182,
+          "only_second": 239
+        },
+        "Bilge-9B-base - Qwen3-8B-Base": {
+          "delta_pp": -22.74450341167551,
+          "ci95_pp": [
+            -25.625473843821077,
+            -19.863532979529943
+          ],
+          "only_first": 69,
+          "only_second": 369
+        },
+        "gemma-2-9b - Qwen3-8B-Base": {
+          "delta_pp": -18.42304776345717,
+          "ci95_pp": [
+            -21.228203184230473,
+            -15.617892342683852
+          ],
+          "only_first": 72,
+          "only_second": 315
+        }
+      },
+      "marker_found": [
+        1280,
+        1261,
+        1312
+      ],
+      "number_found": [
+        1319,
+        1317,
+        1319
+      ]
+    }
+  },
+  "bootstrap": {
+    "seed": 20261212,
+    "draws": 20000
+  },
+  "macro_percent": [
+    59.18612375367532,
+    59.049707761810474,
+    60.74610959917743
+  ],
+  "macro_pairs": {
+    "Bilge-9B-base - gemma-2-9b": {
+      "delta_pp": 0.136415991864844,
+      "ci95_pp": [
+        -1.0803812362173282,
+        1.371440149058353
+      ]
+    },
+    "Bilge-9B-base - Qwen3-8B-Base": {
+      "delta_pp": -1.559985845502112,
+      "ci95_pp": [
+        -2.838343725987632,
+        -0.2851478578578517
+      ]
+    },
+    "gemma-2-9b - Qwen3-8B-Base": {
+      "delta_pp": -1.696401837366956,
+      "ci95_pp": [
+        -2.912316309008214,
+        -0.49052736754470894
+      ]
+    }
+  }
+}

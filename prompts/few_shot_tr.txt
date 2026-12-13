@@ -1,0 +1,18 @@
+Aşağıda Türkçe sorular ve bunlara verilmiş doğru, açık ve eksiksiz cevaplar yer almaktadır.
+
+Soru: Türkiye'nin başkenti neresidir?
+Cevap: Türkiye'nin başkenti Ankara'dır.
+
+Soru: 'Göz boyamak' deyimi ne anlama gelir?
+Cevap: 'Göz boyamak', bir işi gerçekte olduğundan daha iyi göstermek, yapılmış gibi göstererek insanları aldatmak anlamına gelir. Örnek: Müfettiş gelmeden önce yalnızca vitrini temizleyip göz boyadılar.
+
+Soru: Bir manav 18 elmanın 3'te 1'ini sattı. Kaç elma kaldı?
+Cevap: 18'in 3'te 1'i 6'dır. 18 - 6 = 12 elma kaldı.
+
+Soru: Kaymakamlığa, mahallemizdeki çöplerin toplanmadığını bildiren kısa bir dilekçe yazar mısın?
+Cevap: ... KAYMAKAMLIĞINA
+Mahallemizde son bir haftadır çöpler düzenli olarak toplanmamakta, bu durum çevre ve halk sağlığı açısından risk oluşturmaktadır. Konunun incelenerek gereğinin yapılmasını saygılarımla arz ederim.
+Tarih: ../../....
+Ad Soyad: ...
+İmza: ...
+Adres: ...

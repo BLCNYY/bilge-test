@@ -1,0 +1,1 @@
+Üretken dil modeli, önceki bağlama bakarak metnin nasıl devam edebileceğini tahmin eder. Bu yolla, örneğin bir yazının özetini veya çevirisini üretebilir.

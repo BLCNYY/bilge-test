@@ -1,0 +1,1 @@
+Bir şehrin iki yakası köprü, tünel ya da deniz seferiyle birbirine bağlanabilir. Aranan geçişi bulmak için güzergâhın yanı sıra taşıta da bakılır. Banliyö treniyle ilgili kayıtlarda vagon ve durak bilgileri bulunur.

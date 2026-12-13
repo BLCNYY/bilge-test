@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:">
+<title>Kör puanlama</title>
+<style>/*__REVIEW_VENDOR_CSS__*/</style>
+<style>
+:root{color-scheme:light;--paper:#f7f8f5;--ink:#17201b;--muted:#526056;--line:#d3ddd5;--accent:#1b6147;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+header,main{width:min(1440px,100%);margin:auto;padding-inline:clamp(16px,4vw,52px)}
+header{padding-block:28px 16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.16;letter-spacing:-.035em}
+header ol{margin:8px 0 0;padding-left:24px;color:var(--muted)}
+.controls,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0;border-block:1px solid var(--line)}
+.controls label{display:flex;align-items:center;gap:8px;flex:1;min-width:200px}
+select,button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:8px 11px;min-height:42px}
+select{min-width:0;flex:1}
+button{cursor:pointer;font-weight:650}
+button:disabled{cursor:default;opacity:.5}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+:focus-visible{outline:3px solid #388568;outline-offset:3px}
+.question{margin:18px 0 14px;padding:17px 20px;background:#e8efe9;border:1px solid var(--line);border-radius:12px}
+#prompt,#expected{white-space:pre-wrap;overflow-wrap:anywhere}
+#prompt{margin-top:6px;font-size:18px}
+details{margin-top:8px}
+summary{width:fit-content;cursor:pointer}
+#answers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.answer{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:17px}
+.answer-text{max-height:45vh;overflow:auto;margin:10px 0;padding-right:6px;overflow-wrap:anywhere}
+.answer-text :is(p,h1,h2,h3,h4,h5,h6,ul,ol,pre,blockquote,table){margin:0 0 10px}
+.answer-text :is(h1,h2,h3,h4,h5,h6){font-size:1.05em;line-height:1.35}
+.answer-text :is(ul,ol){padding-inline-start:24px}
+.answer-text li p{margin-bottom:4px}
+.answer-text blockquote{border-inline-start:3px solid var(--line);padding-inline-start:10px;color:var(--muted)}
+.answer-text code{font-size:.9em;background:var(--paper);border-radius:4px}
+.answer-text pre{padding:8px 10px;background:var(--paper);border-radius:6px;overflow-x:auto}
+.answer-text table{border-collapse:collapse;width:100%}
+.answer-text :is(th,td){border:1px solid var(--line);padding:4px 8px;text-align:start}
+.answer-text .katex-display{overflow-x:auto;overflow-y:hidden;padding-block:3px}
+fieldset{margin:9px 0 0;padding:5px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+legend{font-weight:650;font-size:14px;padding-right:6px}
+.options{display:grid;gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.options label{display:flex;justify-content:center;align-items:center;gap:5px;min-height:36px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.options .skip{grid-column:1/-1;justify-content:flex-start;padding-left:8px;font-size:14px}
+.options label:has(input:checked){background:#e3f0e7;outline:1px solid var(--accent)}
+input{accent-color:var(--accent);margin:0}
+.actions{margin:18px 0 24px}
+#storage-warning{color:#a12719}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="heading">Kör puanlama</h1>
+  <ol>
+    <li>Her yanıta doğruluk, akıcılık ve soruya uyum için 1–5 arasında puan ver.</li>
+    <li>1 en düşük, 5 en yüksek puan. Puan veremediğin ölçütte “Değerlendiremiyorum”u işaretle.</li>
+    <li>Akıcılık: Yanıtın yazıldığı dilde doğal ve dil bilgisi açısından düzgün mü?</li>
+    <li>Puanların otomatik kaydedilir. Devam etmek için aynı dosyayı aynı tarayıcıda aç.</li>
+    <li>İşin bittiğinde puan CSV’sini indir.</li>
+  </ol>
+</header>
+<main>
+  <section class="controls" aria-label="Sorular">
+    <label>Soru <select id="questions"></select></label>
+    <button type="button" id="previous">Önceki</button>
+    <button type="button" id="next">Sonraki</button>
+  </section>
+  <section class="question" aria-labelledby="question-title">
+    <h2 id="question-title"></h2>
+    <p id="prompt"></p>
+    <details id="reference" hidden><summary>Beklenen yanıt</summary><p id="expected"></p></details>
+  </section>
+  <section id="answers" aria-label="Anonim yanıtlar"></section>
+  <div class="actions">
+    <button class="primary" type="button" id="export" disabled>Puanları CSV indir</button>
+    <p id="status" role="status"></p>
+    <p id="storage-warning" role="alert" hidden>Tarayıcı kayda izin vermiyor. Sayfayı kapatmadan CSV’yi indir.</p>
+  </div>
+</main>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script type="text/plain">__REVIEW_NOTICES__</script>
+<script>/*__REVIEW_VENDOR_JS__*/</script>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("review-data").textContent);
+const criteria = [
+  ["dogruluk", "Doğruluk"],
+  ["turkce_akicilik", "Türkçe akıcılık"],
+  ["talimata_uyum", "Soruya uyum"],
+];
+const select = byId("questions");
+const answerCount = data.questions.reduce((sum, q) => sum + q.answers.length, 0);
+let state = {position: 0, scores: {}};
+
+function save() {
+  try {
+    localStorage.setItem(data.storageKey, JSON.stringify(state));
+  } catch {
+    byId("storage-warning").hidden = false;
+  }
+}
+try {
+  const saved = localStorage.getItem(data.storageKey);
+  if (saved) state = JSON.parse(saved);
+} catch {
+  byId("storage-warning").hidden = false;
+}
+
+byId("heading").textContent = "Kör puanlama · " + data.reviewer;
+data.questions.forEach((q, index) => select.add(new Option((index + 1) + ". " + q.kind, index)));
+select.selectedIndex = state.position;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function complete(scores) {
+  return criteria.every(([key]) => scores?.[key] !== undefined);
+}
+
+function updateProgress(message = "") {
+  const completeCount = Object.values(state.scores).filter(complete).length;
+  const partial = Object.keys(state.scores).length - completeCount;
+  byId("status").textContent = [
+    completeCount + "/" + answerCount + " yanıt değerlendirildi",
+    partial ? partial + " yanıtta eksik puan var" : "",
+    message,
+  ].filter(Boolean).join(" · ");
+  byId("export").disabled = !completeCount;
+}
+
+function answerCard(answer, index, fluencyLabel) {
+  const card = element("article", "", "answer");
+  card.append(element("h3", "Yanıt " + String.fromCharCode(65 + index)));
+  const text = element("div", "", "answer-text");
+  reviewRenderer.renderAnswer(text, answer.text);
+  text.tabIndex = 0;
+  card.append(text);
+  for (const [key, title] of criteria) {
+    const field = element("fieldset");
+    const options = element("div", "", "options");
+    field.append(element("legend", key === "turkce_akicilik" ? fluencyLabel : title), options);
+    for (const value of ["1", "2", "3", "4", "5", "NA"]) {
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = answer.code + "-" + key;
+      input.value = value;
+      input.checked = state.scores[answer.code]?.[key] === value;
+      input.addEventListener("change", () => {
+        state.scores[answer.code] ??= {};
+        state.scores[answer.code][key] = value;
+        save();
+        updateProgress();
+      });
+      const label = element("label", "", value === "NA" ? "skip" : "");
+      label.append(input, document.createTextNode(value === "NA" ? "Değerlendiremiyorum" : value));
+      options.append(label);
+    }
+    card.append(field);
+  }
+  return card;
+}
+
+function display() {
+  const i = select.selectedIndex;
+  const q = data.questions[i];
+  const direction = {translation_en_tr: " · İngilizce → Türkçe", translation_tr_en: " · Türkçe → İngilizce"};
+  byId("question-title").textContent = q.kind + (direction[q.direction] || "") + " · " + (i + 1) + "/" + data.questions.length;
+  byId("prompt").textContent = q.prompt;
+  byId("reference").hidden = !q.expected;
+  byId("reference").open = false;
+  byId("expected").textContent = q.expected || "";
+  const fluencyLabel = q.direction === "translation_tr_en" ? "İngilizce akıcılık" : "Türkçe akıcılık";
+  byId("answers").replaceChildren(...q.answers.map((answer, index) => answerCard(answer, index, fluencyLabel)));
+  byId("previous").disabled = i === 0;
+  byId("next").disabled = i === data.questions.length - 1;
+}
+
+function move(delta) {
+  select.selectedIndex += delta;
+  state.position = select.selectedIndex;
+  save();
+  display();
+}
+
+function csvCell(value) {
+  return '"' + String(value).replaceAll('"', '""') + '"';
+}
+
+byId("export").addEventListener("click", () => {
+  const rows = [["puanlayici", "soru_no", "yanit_kodu", ...criteria.map(([key]) => key)]];
+  for (const [index, q] of data.questions.entries()) {
+    for (const answer of q.answers) {
+      const scores = state.scores[answer.code];
+      if (complete(scores)) rows.push([data.reviewer, index + 1, answer.code, ...criteria.map(([key]) => scores[key])]);
+    }
+  }
+  const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type: "text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "puanlar-" + data.slug + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  updateProgress((rows.length - 1) + " yanıt CSV’ye aktarıldı");
+});
+
+select.addEventListener("change", () => move(0));
+byId("previous").addEventListener("click", () => move(-1));
+byId("next").addEventListener("click", () => move(1));
+display();
+updateProgress();
+</script>
+</body>
+</html>

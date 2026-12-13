@@ -1,0 +1,1 @@
+Bir evin elektrik faturasındaki kilovatsaat, tüketilen enerjiyi gösterir. Kilovat ise bir cihazın o anda ne hızla enerji kullandığını veya ürettiğini anlatan güç birimidir. Güç ve kullanım süresi birlikte bilindiğinde enerji tüketimi hesaplanabilir.

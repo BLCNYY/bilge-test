@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "model": "gemma-3-27b-it",
+      "group": "it_27b",
+      "elapsed_s": 1032.63,
+      "returncode": 0
+    },
+    {
+      "model": "Qwen3.5-27B",
+      "group": "it_27b",
+      "elapsed_s": 1998.61,
+      "returncode": 0
+    }
+  ],
+  "groups_s": {
+    "it_27b": 3031.24
+  }
+}

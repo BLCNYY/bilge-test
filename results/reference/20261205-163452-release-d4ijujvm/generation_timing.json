@@ -1,0 +1,70 @@
+{
+  "models": [
+    {
+      "model": "Qwen3.5-2B-Base",
+      "group": "base_1b",
+      "elapsed_s": 41.85,
+      "returncode": 0
+    },
+    {
+      "model": "gemma-3-1b-pt",
+      "group": "base_1b",
+      "elapsed_s": 30.34,
+      "returncode": 0
+    },
+    {
+      "model": "Llama-3.2-3B",
+      "group": "base_1b",
+      "elapsed_s": 180.24,
+      "returncode": 0
+    },
+    {
+      "model": "Qwen3.5-9B-Base",
+      "group": "base_9b",
+      "elapsed_s": 164.7,
+      "returncode": 0
+    },
+    {
+      "model": "Qwen3-8B-Base",
+      "group": "base_9b",
+      "elapsed_s": 231.81,
+      "returncode": 0
+    },
+    {
+      "model": "gemma-2-9b",
+      "group": "base_9b",
+      "elapsed_s": 267.78,
+      "returncode": 0
+    },
+    {
+      "model": "gemma-3-27b-it",
+      "group": "it_27b",
+      "elapsed_s": 1040.22,
+      "returncode": 0
+    },
+    {
+      "model": "Qwen3.5-27B",
+      "group": "it_27b",
+      "elapsed_s": 1273.71,
+      "returncode": 0
+    },
+    {
+      "model": "translategemma-27b-it",
+      "group": "translate_27b",
+      "elapsed_s": 125.08,
+      "returncode": 0
+    },
+    {
+      "model": "gemma-3-27b-it",
+      "group": "translate_27b",
+      "elapsed_s": 121.78,
+      "returncode": 0
+    }
+  ],
+  "groups_s": {
+    "base_1b": 252.43,
+    "base_9b": 664.29,
+    "it_27b": 2313.92,
+    "translate_27b": 246.87
+  }
+}

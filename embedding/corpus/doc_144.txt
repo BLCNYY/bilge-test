@@ -1,0 +1,1 @@
+Sürü gütmeye eğitilen bir köpek, insanın işaretlerine göre hayvanların ilerleme yönünü değiştirir ve dağılan hayvanları bir araya getirebilir. Bu çalışma, yırtıcı yaklaşımını gözeten sürü koruma köpeğinin görevinden farklı beceriler gerektirir. Bir çiftlik her iki göreve de ihtiyaç duyabilir.

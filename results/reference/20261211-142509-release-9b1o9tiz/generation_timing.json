@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "model": "Bilge-9B-base",
+      "group": "base_9b",
+      "elapsed_s": 214.82,
+      "returncode": 0
+    },
+    {
+      "model": "Bilge-gemma3-27B-translate",
+      "group": "translate_27b",
+      "elapsed_s": 94.86,
+      "returncode": 0
+    }
+  ],
+  "groups_s": {
+    "base_9b": 214.82,
+    "translate_27b": 94.86
+  }
+}

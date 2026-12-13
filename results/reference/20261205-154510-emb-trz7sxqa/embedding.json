@@ -1,0 +1,50 @@
+[
+ {
+  "model": "jina-embeddings-v3",
+  "is_bilge": false,
+  "path": "jinaai/jina-embeddings-v3",
+  "dim": 1024,
+  "recall@5": 0.9467,
+  "mrr": 0.91,
+  "hit@1": 0.82,
+  "ndcg@10": 0.9122,
+  "docs_per_s": 31.0,
+  "corpus_encode_s": 5.74,
+  "query_ms": 27.8,
+  "load_s": 3.8,
+  "device": "mps",
+  "error": null
+ },
+ {
+  "model": "multilingual-e5-large",
+  "is_bilge": false,
+  "path": "intfloat/multilingual-e5-large",
+  "dim": 1024,
+  "recall@5": 0.9667,
+  "mrr": 0.9267,
+  "hit@1": 0.86,
+  "ndcg@10": 0.926,
+  "docs_per_s": 200.5,
+  "corpus_encode_s": 0.89,
+  "query_ms": 3.0,
+  "load_s": 0.9,
+  "device": "mps",
+  "error": null
+ },
+ {
+  "model": "F2LLM-v2-4B",
+  "is_bilge": false,
+  "path": "codefuse-ai/F2LLM-v2-4B",
+  "dim": 2560,
+  "recall@5": 0.97,
+  "mrr": 0.8923,
+  "hit@1": 0.82,
+  "ndcg@10": 0.902,
+  "docs_per_s": 13.6,
+  "corpus_encode_s": 13.05,
+  "query_ms": 44.2,
+  "load_s": 6.8,
+  "device": "mps",
+  "error": null
+ }
+]

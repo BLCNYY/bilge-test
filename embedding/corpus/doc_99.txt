@@ -1,0 +1,1 @@
+Anlamsal belge aramasında her paragraf bir sayısal temsile çevrilir. Sorunun temsiliyle yakın bulunan paragraflar aday olur. Böylece sözcükler birebir aynı olmasa bile konu benzerliği yakalanabilir. Bu adım aday dokümanların sırasını üretir.
